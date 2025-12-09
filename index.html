@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Vishnupriya T | Portfolio</title>
+
     <!-- Google Font: Poppins -->
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -14,6 +15,7 @@
         font-family: "Poppins", sans-serif !important;
       }
     </style>
+
     <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -33,12 +35,19 @@
     </script>
 
     <!-- Theme + page transitions -->
-    <script src="theme-toggle.js"></script>
-    <script src="transition.js"></script>
+    <!-- These files should be in the ROOT, next to index.html -->
+    <script src="theme-toggle.js" defer></script>
+    <script src="transition.js" defer></script>
 
     <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      defer
+    ></script>
 
     <style>
       /* little float/bounce animations */
@@ -95,8 +104,8 @@
         vertical-align: -2px;
       }
       :root {
-        --typed-color: #4b5563; /* Dark grey for Light Mode - matches body text */
-        --cursor-color: #e64e9b; /* Soft pink aesthetic for cursor */
+        --typed-color: #4b5563; /* Dark grey for Light Mode */
+        --cursor-color: #e64e9b; /* Soft pink cursor */
       }
       .dark {
         --typed-color: #e5e5e5; /* Light grey for Dark Mode */
@@ -277,7 +286,7 @@
           </svg>
         </button>
 
-        <!-- Aesthetic Gradient Resume Button -->
+        <!-- Gradient Resume Button -->
         <a
           href="frontend/resume.html"
           class="px-6 py-2 font-semibold rounded-full text-white bg-gradient-to-r from-brandPink via-brandLilac to-brandRose shadow-md hover:shadow-xl hover:-translate-y-0.5 transition"
@@ -286,18 +295,16 @@
       </nav>
     </header>
 
-    <!-- MAIN (flex-grow to push footer down) -->
+    <!-- MAIN -->
     <main class="flex-grow max-w-6xl mx-auto px-6 pt-28 pb-20">
-      <!-- HERO: left (text) and right (profile) -->
       <section class="flex flex-col md:flex-row items-center gap-14">
         <!-- left column -->
         <div class="flex-1 hero-left">
-          <!-- Headline: forced single-line on larger screens -->
           <h1 class="mt-2 text-4xl sm:text-5xl font-bold no-wrap-heading">
             Hi, I'm <span class="text-brandLilac">VISHNUPRIYA </span>
           </h1>
 
-          <!-- Typed text + blinking cursor (appears below headline) -->
+          <!-- Typed text -->
           <h2 id="typed-text" class="mt-3 text-xl font-medium"></h2>
 
           <p class="mt-5 max-w-xl">
@@ -335,7 +342,7 @@
       </section>
     </main>
 
-    <!-- FOOTER (original with GitHub + LinkedIn) -->
+    <!-- FOOTER -->
     <footer
       class="w-full border-t border-rose-100 dark:border-gray-700 bg-white/50 dark:bg-white/10"
     >
@@ -346,7 +353,6 @@
           © <span id="year"></span> Vishnupriya T
         </div>
 
-        <!-- Social icons + links -->
         <div class="flex items-center gap-4">
           <a
             class="flex items-center gap-2 text-slate-700 dark:text-slate-200 hover:text-brandLilac transition"
@@ -391,58 +397,69 @@
       </div>
     </footer>
 
-    <!-- JS -->
+    <!-- PAGE-SPECIFIC JS -->
     <script>
-      // Scroll Progress
-      const bar = document.getElementById("scroll-progress");
-      window.addEventListener("scroll", () => {
-        const p =
-          (window.scrollY / (document.body.scrollHeight - window.innerHeight)) *
-          100;
-        bar.style.width = p + "%";
-      });
-
-      // Typed Text
-      const phrases = [
-        "Fullstack Developer",
-        "Security & ML Enthusiast",
-        "Mobile UI Developer",
-      ];
-      let i = 0,
-        j = 0,
-        del = false;
-      const textEl = document.getElementById("typed-text");
-      function type() {
-        const full = phrases[i];
-        textEl.textContent = full.slice(0, j);
-        j += del ? -1 : 1;
-        if (j === full.length + 1) {
-          del = true;
-          return setTimeout(type, 900);
-        }
-        if (j === 0) {
-          del = false;
-          i = (i + 1) % phrases.length;
-        }
-        setTimeout(type, del ? 60 : 120);
-      }
-      type();
-
-      // GSAP animation for main entrance
-      gsap.from("main", { opacity: 0, y: 40, duration: 0.6 });
-
-      // Avatar click motion
-      const avatar = document.getElementById("profile-image");
-      if (avatar) {
-        avatar.addEventListener("click", () => {
-          avatar.classList.remove("avatar-click-animate");
-          void avatar.offsetWidth;
-          avatar.classList.add("avatar-click-animate");
+      // Wait for DOM & GSAP to load
+      window.addEventListener("load", () => {
+        // Scroll Progress
+        const bar = document.getElementById("scroll-progress");
+        window.addEventListener("scroll", () => {
+          const p =
+            (window.scrollY /
+              (document.body.scrollHeight - window.innerHeight)) *
+            100;
+          bar.style.width = p + "%";
         });
-      }
 
-      // Year
-      document.getElementById("year").textContent = new Date().getFullYear();
+        // Typed Text
+        const phrases = [
+          "Fullstack Developer",
+          "Security & ML Enthusiast",
+          "Mobile UI Developer",
+        ];
+        let i = 0,
+          j = 0,
+          del = false;
+        const textEl = document.getElementById("typed-text");
+
+        function type() {
+          const full = phrases[i];
+          textEl.textContent = full.slice(0, j);
+          j += del ? -1 : 1;
+
+          if (j === full.length + 1) {
+            del = true;
+            return setTimeout(type, 900);
+          }
+          if (j === 0) {
+            del = false;
+            i = (i + 1) % phrases.length;
+          }
+          setTimeout(type, del ? 60 : 120);
+        }
+        type();
+
+        // GSAP animation for main entrance (if GSAP loaded)
+        if (window.gsap) {
+          gsap.from("main", { opacity: 0, y: 40, duration: 0.6 });
+        }
+
+        // Avatar click motion
+        const avatar = document.getElementById("profile-image");
+        if (avatar) {
+          avatar.addEventListener("click", () => {
+            avatar.classList.remove("avatar-click-animate");
+            void avatar.offsetWidth;
+            avatar.classList.add("avatar-click-animate");
+          });
+        }
+
+        // Year
+        const yearSpan = document.getElementById("year");
+        if (yearSpan) {
+          yearSpan.textContent = new Date().getFullYear();
+        }
+      });
     </script>
   </body>
 </html>
