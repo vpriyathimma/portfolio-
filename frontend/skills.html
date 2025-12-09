@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills | Vishnupriya</title>
+
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Poppins", sans-serif !important;
+      }
+    </style>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brandPink: "#f472b6",
+              brandRose: "#fb7185",
+              brandLilac: "#a855f7",
+              brandBlue: "#0078ff",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+      @keyframes floatSoft {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      .animate-float-soft {
+        animation: floatSoft 7s ease-in-out infinite;
+      }
+
+      .nav-underline {
+        position: relative;
+        padding-bottom: 4px;
+      }
+      .nav-underline::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -2px;
+        width: 0;
+        height: 3px;
+        transform: translateX(-50%);
+        background: linear-gradient(to right, #fb7185, #a855f7);
+        border-radius: 4px;
+        transition: width 0.35s ease;
+      }
+      .nav-underline:hover::after,
+      .nav-active::after {
+        width: 100%;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Pills */
+      .skill-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.1rem;
+        border-radius: 9999px;
+        background: radial-gradient(
+          circle at top left,
+          #020617 0%,
+          #111827 55%,
+          #020617 100%
+        );
+        border: 1px solid rgba(148, 163, 184, 0.55);
+        cursor: default;
+        color: #e5e7eb;
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      }
+      .skill-pill-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+      .skill-pill-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #f9fafb;
+      }
+      .skill-pill-sub {
+        font-size: 0.72rem;
+        color: #cbd5f5;
+        opacity: 0.95;
+      }
+      .skill-pill-dot {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 9999px;
+      }
+      .skill-pill:hover {
+        transform: translateY(-4px) translateX(2px);
+        box-shadow: 0 18px 35px rgba(15, 23, 42, 0.55);
+        border-color: rgba(244, 114, 182, 0.9);
+        background: radial-gradient(
+          circle at top left,
+          #fb7185 0%,
+          #0b1120 55%,
+          #020617 100%
+        );
+        color: #fdf2ff;
+      }
+
+      /* Core stack special layout */
+      .core-grid {
+        display: grid;
+        gap: 0.75rem;
+      }
+      @media (min-width: 768px) {
+        .core-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          align-items: center;
+        }
+        .core-pill-center {
+          justify-self: center;
+        }
+        .core-pill-right {
+          justify-self: end;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .skill-pill {
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+    </style>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Theme toggle + Page transition -->
+    <script src="theme-toggle.js"></script>
+    <script src="transition.js"></script>
+  </head>
+
+  <body
+    class="min-h-screen bg-gradient-to-br from-rose-50 via-rose-100 to-pink-100 text-slate-800 dark:from-zinc-900 dark:via-zinc-950 dark:to-black dark:text-slate-200"
+  >
+    <!-- Floating blobs background -->
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+      <div
+        class="absolute -top-20 -left-20 w-72 h-72 bg-brandPink/30 rounded-full blur-3xl animate-float-soft"
+      ></div>
+      <div
+        class="absolute bottom-0 right-0 w-80 h-80 bg-brandLilac/25 rounded-full blur-3xl animate-float-soft"
+      ></div>
+    </div>
+
+    <!-- NAV -->
+    <header class="sticky top-4 z-40 flex justify-center">
+      <nav
+        class="flex items-center gap-6 px-8 py-3 rounded-full backdrop-blur-xl bg-white/20 dark:bg-white/10 border border-white/30 dark:border-white/5 shadow-lg w-full max-w-4xl"
+      >
+        <div class="flex gap-6 text-sm font-medium mx-auto">
+          <a
+            href="index.html"
+            class="nav-underline hover:text-brandLilac transition-colors"
+            >Home</a
+          >
+          <a
+            href="about.html"
+            class="nav-underline hover:text-brandLilac transition-colors"
+            >About</a
+          >
+          <a
+            href="experience.html"
+            class="nav-underline hover:text-brandLilac transition-colors"
+            >Experience</a
+          >
+          <a
+            href="education.html"
+            class="nav-underline hover:text-brandLilac transition-colors"
+            >Education</a
+          >
+          <a
+            href="skills.html"
+            class="nav-underline nav-active text-brandLilac transition-colors"
+            >Skills</a
+          >
+          <a
+            href="projects.html"
+            class="nav-underline hover:text-brandLilac transition-colors"
+            >Projects</a
+          >
+          <a
+            href="contact.html"
+            class="nav-underline hover:text-brandLilac transition-colors"
+            >Contact</a
+          >
+        </div>
+
+        <button
+          id="theme-toggle"
+          class="p-2 rounded-full bg-white/30 dark:bg-white/10 border border-gray-300 dark:border-gray-600 hover:scale-110 transition"
+          aria-label="Toggle theme"
+        >
+          <svg
+            id="theme-icon"
+            class="w-5 h-5 text-slate-800 dark:text-yellow-400"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 12.728-1.414-1.414M12 8.25a3.75 3.75 0 11-3.75 3.75A3.75 3.75 0 0 1 12 8.25z"
+            />
+          </svg>
+        </button>
+
+        <a
+          href="resume.html"
+          class="px-6 py-2 font-semibold rounded-full text-white bg-gradient-to-r from-brandPink via-brandLilac to-brandRose shadow-md hover:shadow-xl hover:-translate-y-0.5 transition"
+          >Resume</a
+        >
+      </nav>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="flex-grow max-w-6xl mx-auto px-6 pt-28 pb-20">
+      <div class="space-y-10">
+        <!-- TOP ROW: Left text + Languages card -->
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
+          <!-- LEFT TEXT -->
+          <section class="lg:w-1/2">
+            <h1 class="text-3xl font-bold mb-3">Skills & Tech</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+              A overview of my current stack !
+            </p>
+
+            <div class="mt-6 space-y-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span>Core – confident in projects.</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-sky-400"></span>
+                <span>Comfortable – skilled, can ramp fast.</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-violet-400"></span>
+                <span>Exploring – currently learning.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- LANGUAGES CARD (RIGHT OF TEXT) -->
+          <section
+            class="lg:w-1/3 lg:ml-auto rounded-2xl border border-white/20 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-xl p-5 shadow-lg"
+          >
+            <h2
+              class="text-sm font-semibold text-slate-700 dark:text-slate-100 mb-3"
+            >
+              Languages
+            </h2>
+
+            <div class="space-y-4">
+              <!-- English - 100% -->
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="text-slate-700 dark:text-slate-200"
+                    >English</span
+                  >
+                  <span
+                    class="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                    >Fluent</span
+                  >
+                </div>
+                <div
+                  class="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-slate-800"
+                >
+                  <div
+                    class="h-2.5 rounded-full bg-gradient-to-r from-brandBlue via-brandLilac to-brandPink w-full"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Hindi - 75% -->
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="text-slate-700 dark:text-slate-200">Hindi</span>
+                  <span
+                    class="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                    >Proficient</span
+                  >
+                </div>
+                <div
+                  class="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-slate-800"
+                >
+                  <div
+                    class="h-2.5 rounded-full bg-gradient-to-r from-brandBlue via-brandLilac to-brandPink w-3/4"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Kannada - 100% -->
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="text-slate-700 dark:text-slate-200"
+                    >Kannada</span
+                  >
+                  <span
+                    class="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                    >Fluent</span
+                  >
+                </div>
+                <div
+                  class="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-slate-800"
+                >
+                  <div
+                    class="h-2.5 rounded-full bg-gradient-to-r from-brandBlue via-brandLilac to-brandPink w-full"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Telugu - 100% -->
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="text-slate-700 dark:text-slate-200">Telugu</span>
+                  <span
+                    class="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                    >Fluent</span
+                  >
+                </div>
+                <div
+                  class="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-slate-800"
+                >
+                  <div
+                    class="h-2.5 rounded-full bg-gradient-to-r from-brandBlue via-brandLilac to-brandPink w-full"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- BOTTOM: Core / Comfortable / Exploring full width -->
+        <section class="space-y-6">
+          <!-- Core -->
+          <div
+            class="max-w-3xl mx-auto rounded-2xl border border-white/20 dark:border-white/10 bg-black/5 dark:bg-white/5 backdrop-blur-xl px-4 py-4 sm:px-5 sm:py-4 shadow-lg"
+          >
+            <h2
+              class="text-sm font-semibold text-slate-500 dark:text-slate-300 mb-3"
+            >
+              Core Stack
+            </h2>
+
+            <div class="core-grid">
+              <!-- left -->
+              <div class="skill-pill">
+                <span class="skill-pill-dot bg-emerald-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">Programming</span>
+                  <span class="skill-pill-sub">Java, JavaScript, SQL</span>
+                </div>
+              </div>
+
+              <!-- centered -->
+              <div class="skill-pill core-pill-center">
+                <span class="skill-pill-dot bg-emerald-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">Backend & APIs</span>
+                  <span class="skill-pill-sub">Spring basics, REST, JSON</span>
+                </div>
+              </div>
+
+              <!-- right -->
+              <div class="skill-pill core-pill-right">
+                <span class="skill-pill-dot bg-emerald-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">Databases</span>
+                  <span class="skill-pill-sub">MySQL, MongoDB basics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comfortable -->
+          <div
+            class="max-w-3xl mx-auto rounded-2xl border border-white/20 dark:border-white/10 bg-black/5 dark:bg-white/5 backdrop-blur-xl p-5 shadow-lg"
+          >
+            <h2
+              class="text-sm font-semibold text-slate-500 dark:text-slate-300 mb-3"
+            >
+              Comfortable With
+            </h2>
+            <div class="flex flex-wrap gap-3">
+              <div class="skill-pill">
+                <span class="skill-pill-dot bg-sky-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">ML & Data</span>
+                  <span class="skill-pill-sub">Scikit-learn, Pandas</span>
+                </div>
+              </div>
+
+              <div class="skill-pill">
+                <span class="skill-pill-dot bg-sky-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">Tools</span>
+                  <span class="skill-pill-sub"
+                    >Git, VS Code, Jupyter, QGIS</span
+                  >
+                </div>
+              </div>
+
+              <div class="skill-pill">
+                <span class="skill-pill-dot bg-sky-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">Mobile UI</span>
+                  <span class="skill-pill-sub"
+                    >Android Studio, Kotlin basics</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exploring -->
+          <div
+            class="max-w-3xl mx-auto rounded-2xl border border-brandLilac/40 bg-brandLilac/5 backdrop-blur-xl p-5 shadow-lg relative overflow-hidden"
+          >
+            <div
+              class="pointer-events-none absolute -right-10 -bottom-10 w-40 h-40 bg-brandPink/20 blur-3xl rounded-full"
+            ></div>
+
+            <div class="flex items-center justify-between mb-3">
+              <h2
+                class="text-sm font-semibold text-slate-700 dark:text-slate-100"
+              >
+                Currently Exploring
+              </h2>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-brandPink/20 text-brandPink"
+                >in progress</span
+              >
+            </div>
+
+            <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">
+              Actively learning and building experiments.
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+              <div class="skill-pill">
+                <span class="skill-pill-dot bg-violet-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">Security-focused ML</span>
+                  <span class="skill-pill-sub">anomaly detection</span>
+                </div>
+              </div>
+
+              <div class="skill-pill">
+                <span class="skill-pill-dot bg-violet-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">Backend Deep Dive</span>
+                  <span class="skill-pill-sub">auth, APIs, architecture</span>
+                </div>
+              </div>
+
+              <div class="skill-pill">
+                <span class="skill-pill-dot bg-violet-400"></span>
+                <div class="skill-pill-body">
+                  <span class="skill-pill-title">UI Polish</span>
+                  <span class="skill-pill-sub">GSAP animations</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="w-full border-t border-rose-100 dark:border-gray-700 bg-white/50 dark:bg-white/10"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div class="text-xs text-slate-600 dark:text-slate-300">
+          © <span id="year"></span> Vishnupriya T
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a
+            class="text-slate-700 dark:text-slate-200 hover:text-brandLilac transition"
+            href="https://github.com/vpriyathimma"
+            target="_blank"
+            aria-label="GitHub"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.95 3.19 9.14 7.61 10.62.56.1.77-.24.77-.54 0-.26-.01-1.12-.02-2.02-3.09.67-3.74-1.49-3.74-1.49-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .72 2.6.51 3.24.39.1-.3.39-.51.71-.63-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.14-2.98-.12-.28-.5-1.42.11-2.96 0 0 .92-.29 3.02 1.14a10.4 10.4 0 0 1 2.75-.37c.93 0 1.87.13 2.75.37 2.1-1.43 3.02-1.14 3.02-1.14.61 1.54.23 2.68.11 2.96.71.78 1.14 1.77 1.14 2.98 0 4.27-2.61 5.22-5.09 5.5.4.36.75 1.08.75 2.17 0 1.57-.01 2.84-.01 3.23 0 .3.2.65.78.54 4.42-1.48 7.61-5.67 7.61-10.62C23.25 5.48 18.27.5 12 .5z"
+              />
+            </svg>
+          </a>
+
+          <a
+            class="text-slate-700 dark:text-slate-200 hover:text-brandLilac transition"
+            href="https://www.linkedin.com/in/vishnupriya-t-7a0b8925b/"
+            target="_blank"
+            aria-label="LinkedIn"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4v15h-4V8zm7 0h3.8v2.1h.1c.5-.9 1.8-1.9 3.8-1.9 4.1 0 4.9 2.7 4.9 6.2V23h-4v-7.1c0-1.7 0-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V23h-4V8z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JS -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const pills = document.querySelectorAll(".skill-pill");
+        if (pills.length) {
+          gsap.from(pills, {
+            opacity: 0,
+            y: 20,
+            stagger: 0.04,
+            duration: 0.35,
+            ease: "power2.out",
+          });
+        }
+        document.getElementById("year").textContent = new Date().getFullYear();
+      });
+    </script>
+  </body>
+</html>
